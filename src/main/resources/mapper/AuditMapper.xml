@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 绑定AuditMapper接口全类名 -->
+<mapper namespace="com.hitwh.mapper.AuditMapper">
+
+    <!-- 1. 查询待审核商户列表：user_type=1（商户）+ status=0（待审核） -->
+    <select id="selectWaitAuditMerchant" resultType="com.hitwh.entity.User">
+        SELECT id, phone, nickname, merchant_code as merchantCode, status as auditStatus, create_time as createTime
+        FROM user
+        WHERE user_type = 1 AND status = 0
+        ORDER BY create_time ASC
+    </select>
+
+    <!-- 2. 插入审核记录 -->
+    <insert id="insertAudit" parameterType="com.hitwh.entity.Audit">
+        INSERT INTO audit (merchant_id, audit_status, reject_reason, audit_time)
+        VALUES (#{merchantId}, #{auditStatus}, #{rejectReason}, #{auditTime})
+    </insert>
+
+    <!-- 3. 更新审核记录 -->
+    <update id="updateAudit" parameterType="com.hitwh.entity.Audit">
+        UPDATE audit
+        SET audit_status = #{auditStatus},
+            reject_reason = #{rejectReason},
+            audit_time = #{auditTime}
+        WHERE merchant_id = #{merchantId}
+    </update>
+
+    <!-- 4. 根据商户ID查审核记录 -->
+    <select id="selectAuditByMerchantId" parameterType="Integer" resultType="com.hitwh.entity.Audit">
+        SELECT id, merchant_id as merchantId, audit_status as auditStatus, reject_reason as rejectReason, audit_time as auditTime
+        FROM audit
+        WHERE merchant_id = #{merchantId}
+    </select>
+
+    <!-- 5. 更新商户用户状态（user表） -->
+    <update id="updateMerchantStatus">
+        UPDATE user
+        SET status = #{audit_status}
+        WHERE id = #{merchantId} AND user_type = 1
+    </update>
+
+
+
+</mapper>

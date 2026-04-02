@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ticket_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ''
+  # JSON 序列化/反序列化配置
+  jackson:
+    # 日期格式化（支持 yyyy-MM-dd HH:mm:ss）
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 时区（重要，避免时间偏移）
+    time-zone: GMT+8
+
+
+
+springdoc:
+  swagger-ui:
+    enabled: true # 开启swagger界面
+    url: /cxhl/v3/api-docs # 自定义搜索路径
+    #path: swagger-ui.html # 自定义路径，默认为"/swagger-ui/index.html"
+
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+management:
+  health:
+    redis:
+      enabled: false
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml # 存放SQL语句的XML文件位置
+  type-aliases-package: com.hitwh.entity # 实体类的包名
+  configuration:
+    map-underscore-to-camel-case: true # 数据库下划线字段转Java驼峰命名（比如user_name→userName）
+
+

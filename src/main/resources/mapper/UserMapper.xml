@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.hitwh.mapper.UserMapper">
+
+    <!-- 插入用户：id = 接口方法名insertUser -->
+    <insert id="insertUser" parameterType="com.hitwh.entity.User">
+        INSERT INTO user (phone, password, user_type, nickname, merchant_code, status, create_time)
+        VALUES (#{phone}, #{password}, #{userType}, #{nickname}, #{merchantCode}, #{status}, #{createTime})
+    </insert>
+    <!-- 更新商户昵称和编号 -->
+    <update id="updateMerchantInfo">
+        UPDATE user
+        SET nickname = #{nickname}, merchant_code = #{merchantCode}
+        WHERE id = #{id} AND user_type = 1
+    </update>
+
+    <!-- 根据手机号查询用户：id = 接口方法名selectUserByPhone -->
+    <select id="selectUserByPhone" parameterType="String" resultType="com.hitwh.entity.User">
+        SELECT id, phone, password, user_type as userType, nickname, merchant_code as merchantCode, status, create_time as createTime
+        FROM user
+        WHERE phone = #{phone}
+    </select>
+
+    <!-- 根据ID查询用户 -->
+    <select id="selectUserById" parameterType="Integer" resultType="com.hitwh.entity.User">
+        SELECT id, user_type as userType
+        FROM user
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据商户编号查询商户用户 -->
+    <select id="selectUserByMerchantCode" parameterType="String" resultType="com.hitwh.entity.User">
+        SELECT id, phone, password, user_type as userType, nickname, merchant_code as merchantCode, status, create_time as createTime
+        FROM user
+        WHERE merchant_code = #{merchantCode} AND user_type = 1
+    </select>
+    <!-- 根据昵称查用户 -->
+    <select id="selectUserByNickname" parameterType="String" resultType="com.hitwh.entity.User">
+        SELECT id FROM user WHERE nickname = #{nickname}
+    </select>
+
+</mapper>
